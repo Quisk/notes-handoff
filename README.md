@@ -9,7 +9,7 @@ The shape is plain markdown: a fixed set of H2 headings, plus a few markers you'
 - **Needs you** is a banner at the top: what you must do or decide next.
 - Each known section gets a coloured rail and an icon: Overview, Done, Decisions, Deviations, Open questions, Next.
 - A `>` quote renders as **Your words**: decisions you made, kept apart from agent prose.
-- `==Judgment==` at the start of a list item is a badge for a call the agent made that you may overrule. `*FYI*` is a quiet tag for a record that needs no action.
+- A highlighted ==Judgment== at the start of a list item is a badge for a call the agent made that you may overrule. An italic *FYI* is a quiet tag for a record that needs no action.
 - A list item starting with `~~strikethrough~~` is a **superseded** decision. It stays, dimmed, with a link to its replacement.
 - Test record, Validation and Evidence sections are dimmed until you hover.
 
@@ -27,7 +27,9 @@ Open `examples/2026-01-15 - Retry policy for the export job.md` in reading view 
 2. In Obsidian: **Settings → Appearance → CSS snippets**, reload, and turn on `log-brief`.
 3. Copy `templates/` into your templates folder, and the example note anywhere to try it.
 
-Needs a recent Obsidian (the stylesheet uses `:has()`). Styling applies in reading view only; live preview gets just the heading look.
+Needs a recent Obsidian (the stylesheet uses `:has()`).
+
+If you use Dataview, don't put inline code that starts with an equals sign in your notes. Dataview treats it as an inline query and shows a parse error, so write the markers plain, not in backticks. Styling applies in reading view only; live preview gets just the heading look.
 
 ## Use with an agent
 
