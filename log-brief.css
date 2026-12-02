@@ -1,0 +1,249 @@
+/* ============================================================
+   log-brief.css  -  session logs and task notes as a brief.
+
+   Trigger:  cssclasses: [log-brief]
+   Source:   https://github.com/Quisk/notes-handoff
+
+   Styles a note by its H2 heading NAMES, so the note needs no
+   callouts or markers. Known sections get an accent rail and icon;
+   Needs you becomes a banner; Evidence, Test record and Validation
+   recede. Unknown headings are left alone.
+
+   Reading view only: Obsidian puts data-heading="<text>" on rendered
+   headings, and each rendered block is a sibling div (.el-h2, .el-ul,
+   .el-table ...) under .markdown-preview-sizer. A section is the
+   heading's block plus every sibling until the next .el-h2. Live
+   preview has no heading text to key on, so it gets only the H2 look.
+
+   Deviation markers: ==Judgment== (a <mark>) versus *FYI* (an <em>).
+   ============================================================ */
+
+.log-brief {
+  --lb-needs: #f0a030;
+  --lb-decisions: #4caf7a;
+  --lb-deviations: #a77bd6;
+  --lb-questions: #4f9be0;
+  --lb-next: #3fb8b0;
+  --lb-runbook: #d0d060;
+}
+
+/* ---- Section membership: set --lb-accent on the heading block and on
+        every block after it, up to the next H2. ---- */
+.log-brief .el-h2:has(> h2[data-heading="Needs you"]),
+.log-brief .el-h2:has(> h2[data-heading="Needs you"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Needs you"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-needs); --lb-tint: rgba(240, 160, 48, 0.10); }
+
+.log-brief .el-h2:has(> h2[data-heading="Decisions"]),
+.log-brief .el-h2:has(> h2[data-heading="Decisions"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Decisions"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-decisions); }
+
+.log-brief .el-h2:has(> h2[data-heading="Deviations"]),
+.log-brief .el-h2:has(> h2[data-heading="Deviations"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Deviations"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-deviations); }
+
+.log-brief .el-h2:has(> h2[data-heading="Open questions"]),
+.log-brief .el-h2:has(> h2[data-heading="Open questions"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Open questions"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-questions); }
+
+.log-brief .el-h2:has(> h2[data-heading="Next"]),
+.log-brief .el-h2:has(> h2[data-heading="Next"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Next"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-next); }
+
+.log-brief .el-h2:has(> h2[data-heading="Runbook"]),
+.log-brief .el-h2:has(> h2[data-heading="Runbook"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Runbook"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-runbook); }
+
+/* Receding sections: smaller, dimmer, full strength on hover. */
+.log-brief .el-h2:has(> h2[data-heading="Evidence"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Evidence"]) ~ .el-h2 ~ *),
+.log-brief .el-h2:has(> h2[data-heading="Collisions"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Collisions"]) ~ .el-h2 ~ *) {
+  font-size: 0.85em;
+  opacity: 0.55;
+  transition: opacity 120ms;
+}
+.log-brief .el-h2:has(> h2[data-heading="Evidence"]) ~ :hover,
+.log-brief .el-h2:has(> h2[data-heading="Collisions"]) ~ :hover { opacity: 1; }
+
+/* ---- The rail: any block in a known section. ---- */
+.log-brief .markdown-preview-sizer > div {
+  border-left: 3px solid var(--lb-accent, transparent);
+  padding-left: 0.9rem;
+  background: var(--lb-tint, transparent);
+}
+
+/* Continuous rail: move the inner blocks' vertical margins onto the
+   wrapper as padding, so adjacent blocks touch and the rail and tint
+   don't break between them. */
+.log-brief .markdown-preview-sizer > div:not(.el-h1):not(.mod-header):not(.mod-footer) {
+  margin: 0;
+  padding-top: 0.35em;
+  padding-bottom: 0.35em;
+}
+.log-brief .markdown-preview-sizer > div > :is(p, ul, ol, table, pre, blockquote) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ---- H2 as a small coloured label. ---- */
+.log-brief h2 {
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lb-accent, var(--text-muted));
+  margin-top: 1.6em;
+  margin-bottom: 0.2em;
+}
+.log-brief.markdown-source-view .HyperMD-header-2 {
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ---- Needs you: a banner. ---- */
+.log-brief .el-h2:has(> h2[data-heading="Needs you"]) {
+  border-radius: 6px 6px 0 0;
+  padding-top: 0.2em;
+}
+.log-brief .el-h2:has(> h2[data-heading="Needs you"]) h2 { margin-top: 0.6em; }
+.log-brief .el-h2:has(> h2[data-heading="Needs you"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Needs you"]) ~ .el-h2 ~ *) {
+  font-size: 1.05em;
+  padding-bottom: 0.4em;
+}
+
+/* ---- Deviation markers: ==Judgment== stands out, *FYI* recedes. ---- */
+.log-brief li > mark:first-of-type {
+  background: var(--lb-deviations);
+  color: var(--background-primary);
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.05em 0.45em;
+  border-radius: 3px;
+}
+.log-brief li > em:first-of-type {
+  font-style: normal;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+  border: 1px solid var(--background-modifier-border);
+  padding: 0 0.4em;
+  border-radius: 3px;
+}
+
+/* ---- Your words: a blockquote is text the user said or decided,
+        as opposed to agent prose. ---- */
+.log-brief .markdown-preview-sizer blockquote {
+  margin: 0.3em 0;
+  padding: 0.45em 0.9em 0.5em;
+  border-left: 3px solid #e0b060;
+  border-radius: 0 4px 4px 0;
+  background: rgba(224, 176, 96, 0.07);
+  font-style: normal;
+  color: var(--text-normal);
+}
+/* Obsidianite uses blockquote::before as an absolute 2px gradient bar
+   at top-left; reset that so the label sits in flow. */
+.log-brief .markdown-preview-sizer blockquote::before {
+  content: "Your words";
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0b060;
+}
+.log-brief .markdown-preview-sizer blockquote > :is(p, ul, ol) {
+  margin: 0;
+}
+/* Obsidianite's "!!" before a quote's first paragraph overlaps the
+   label's narrower padding. */
+.log-brief .markdown-preview-sizer blockquote p:first-of-type::before {
+  content: none;
+}
+
+/* ---- Superseded: a list item that opens with ~~strikethrough~~ is a
+        decision something later replaced. It recedes and gets a tag;
+        hover to read it at full strength. ---- */
+.log-brief li:has(> del:first-of-type) {
+  opacity: 0.45;
+  transition: opacity 120ms;
+}
+.log-brief li:has(> del:first-of-type):hover {
+  opacity: 1;
+}
+.log-brief li > del:first-of-type::before {
+  content: "superseded";
+  display: inline-block;
+  margin-right: 0.45em;
+  padding: 0 0.4em;
+  border: 1px solid var(--text-faint);
+  border-radius: 3px;
+  font-size: 0.72em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+/* Block IDs on decisions: show them faintly so they read as anchors. */
+.log-brief .el-h2:has(> h2[data-heading="Decisions"]) ~ * li { line-height: 1.6; }
+
+/* ---- Aliases: the section names build agents already write. ---- */
+.log-brief .el-h2:has(> h2[data-heading="Decisions & deviations"]),
+.log-brief .el-h2:has(> h2[data-heading="Decisions & deviations"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Decisions & deviations"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-deviations); }
+.log-brief .el-h2:has(> h2[data-heading="Manual checks"]),
+.log-brief .el-h2:has(> h2[data-heading="Manual checks"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Manual checks"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-runbook); }
+.log-brief .el-h2:has(> h2[data-heading="Editor steps"]),
+.log-brief .el-h2:has(> h2[data-heading="Editor steps"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Editor steps"]) ~ .el-h2 ~ *) { --lb-accent: var(--lb-runbook); }
+.log-brief .el-h2:has(> h2[data-heading="Test record"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Test record"]) ~ .el-h2 ~ *),
+.log-brief .el-h2:has(> h2[data-heading="Validation"]) ~ :not(.el-h2):not(.el-h2:has(> h2[data-heading="Validation"]) ~ .el-h2 ~ *) {
+  font-size: 0.85em;
+  opacity: 0.55;
+  transition: opacity 120ms;
+}
+.log-brief .el-h2:has(> h2[data-heading="Test record"]) ~ :hover,
+.log-brief .el-h2:has(> h2[data-heading="Validation"]) ~ :hover { opacity: 1; }
+
+/* ============================================================
+   SVG section icons.
+   Icons are masks, so they take the heading colour (the section
+   accent). A squiggle strikethrough was tried and dropped: the
+   standard line-through reads as well.
+   ============================================================ */
+.log-brief h2[data-heading="Needs you"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4'/%3E%3Cpath d='M5 4h12l-2.5 4 2.5 4H5'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Done"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 9.5'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Decisions"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5' r='2'/%3E%3Ccircle cx='18' cy='5' r='2'/%3E%3Ccircle cx='12' cy='19' r='2'/%3E%3Cpath d='M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Deviations"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-7a5 5 0 0 1 5-5h9'/%3E%3Cpath d='M15 4l4 4-4 4'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Decisions & deviations"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-7a5 5 0 0 1 5-5h9'/%3E%3Cpath d='M15 4l4 4-4 4'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Open questions"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4'/%3E%3Cpath d='M12 17v.2'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Next"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Runbook"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 10h6M9 14h6M9 18h3'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Manual checks"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 10h6M9 14h6M9 18h3'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Editor steps"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 10h6M9 14h6M9 18h3'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Overview"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Test record"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3'/%3E%3Cpath d='M7.5 15h9'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Validation"] { --lb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
+.log-brief h2[data-heading="Needs you"]::before,
+.log-brief h2[data-heading="Done"]::before,
+.log-brief h2[data-heading="Decisions"]::before,
+.log-brief h2[data-heading="Deviations"]::before,
+.log-brief h2[data-heading="Decisions & deviations"]::before,
+.log-brief h2[data-heading="Open questions"]::before,
+.log-brief h2[data-heading="Next"]::before,
+.log-brief h2[data-heading="Runbook"]::before,
+.log-brief h2[data-heading="Manual checks"]::before,
+.log-brief h2[data-heading="Editor steps"]::before,
+.log-brief h2[data-heading="Overview"]::before,
+.log-brief h2[data-heading="Test record"]::before,
+.log-brief h2[data-heading="Validation"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.45em;
+  vertical-align: -0.3em;
+  background-color: currentColor;
+  -webkit-mask: var(--lb-icon) center / contain no-repeat;
+  mask: var(--lb-icon) center / contain no-repeat;
+}
